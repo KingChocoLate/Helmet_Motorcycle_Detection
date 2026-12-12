@@ -1,0 +1,5 @@
+evaluation_split,checkpoint,mean_precision,mean_recall,map50,map50_95,BikeWithRider_ap50,Helmet_ap50,NoHelmet_ap50,NoHelmet_precision,NoHelmet_recall
+cambodia_600,baseline,0.6737,0.3981,0.4113,0.2797,0.5625,0.4380,0.2334,0.3476,0.3510
+cambodia_600,v1,0.6774,0.5462,0.5869,0.3962,0.7762,0.6493,0.3353,0.4965,0.3434
+cambodia_600,weighted,0.6655,0.4041,0.4201,0.2804,0.5798,0.4404,0.2402,0.3520,0.3627
+cambodia_600,v2,0.6884,0.5377,0.5881,0.3951,0.7747,0.6420,0.3477,0.5496,0.3227
