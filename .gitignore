@@ -7,3 +7,5 @@ final_figures/
 outputs/
 predictions/
 runs/
+.venv/
+artifacts/
