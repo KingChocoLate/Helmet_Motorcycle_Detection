@@ -4,9 +4,11 @@ Computer vision internship · Institute of Technology of Cambodia · July–Sept
 
 [Intersection](#one-crowded-intersection) · [Results](#results) · [Experiments](#experiments) · [Demo](#demo) · [Code](#code)
 
-My YOLO11s model scored **92.08% mAP50** on the Indian test set. When I tested the same model on 600 Cambodian traffic images, the score dropped to **41.13%**.
+This study investigates how well a motorcycle helmet detector trained on Indian traffic images generalizes to Cambodian traffic and whether fine-tuning with limited local data improves detection performance.
 
-I wanted to see how much difference **160 local training images** could make. After fine-tuning, the score rose to **58.69%**. The biggest gains came from finding motorcycles and helmeted riders. Uncovered heads were still easy to miss.
+YOLO11s achieved **92.08%** mAP50 on the Indian test set and **41.13%** on 600 Cambodian traffic images. After fine-tuning on 160 Cambodian images, mAP50 increased to **58.69%** on the same evaluation set.
+
+Although overall detection performance improved, identifying riders without helmets remained challenging.
 
 ## One crowded intersection
 
