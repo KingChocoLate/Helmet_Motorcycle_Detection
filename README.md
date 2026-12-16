@@ -8,7 +8,11 @@ This study investigates how well a motorcycle helmet detector trained on Indian 
 
 YOLO11s achieved **92.08%** mAP50 on the Indian test set and **41.13%** on 600 Cambodian traffic images. After fine-tuning on 160 Cambodian images, mAP50 increased to **58.69%** on the same evaluation set.
 
-Although overall mAP50 improved, the fine-tuned baseline still missed approximately two-thirds of uncovered heads. I examined the precision and recall of this class separately to understand the remaining errors.
+Although overall mAP50 improved, the fine-tuned baseline still missed approximately two-thirds of uncovered heads. I examined the precision and recall of this class separately to understand the remaining errors.  
+
+### Available resources
+
+This repository contains the training and evaluation code, experiment configurations, recorded results and example predictions. The original datasets and the four experimental checkpoints are not included. A separate trained model is provided for the dashboard demonstration.  
 
 ## One crowded intersection
 
