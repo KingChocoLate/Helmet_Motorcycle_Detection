@@ -55,7 +55,18 @@ def count_objects(images_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', required=True, help='data.yaml for separate Cambodian train/val images')
-    parser.add_argument('--weights', required=True, help='INDIAN baseline_s42/weights/best.pt')
+    parser.add_argument(
+        '--weights',
+        required=True,
+        help='Indian-trained three-class YOLO11s checkpoint'
+    )
+
+    parser.add_argument(
+        '--source',
+        choices=['baseline', 'weighted'],
+        default=None,
+        help='Source model used for fine-tuning'
+    )
     parser.add_argument('--output', default='runs/cambodian_finetune_v1')
     parser.add_argument('--epochs', type=int, default=40)
     parser.add_argument('--batch', type=int, default=16)
@@ -74,7 +85,7 @@ def main():
         raise FileExistsError(f'Output already exists: {output}. Choose a fresh --output path.')
     weights = Path(args.weights).expanduser().resolve(strict=True)
     if weights.suffix.lower() != '.pt':
-        parser.error('--weights must point to the Indian-trained baseline best.pt')
+        parser.error('--weights must point to an Indian-trained YOLO11s checkpoint')
 
     # Resolve only train+val and strictly verify their directories. No test set here.
     data_yaml, data = resolve_data(args.data, output, required_splits=('train', 'val'))
@@ -111,7 +122,8 @@ def main():
     model.add_callback('on_train_epoch_end', log_crop_stats)
 
     record = {
-        'experiment': 'Cambodian supervised adaptation from Indian-trained baseline',
+        'experiment': 'Cambodian supervised adaptation',
+        'source_variant': args.source,
         'predefined_checkpoint_source': str(weights),
         'source_weights_sha256': sha256(weights),
         'data_yaml': str(data_yaml),
