@@ -146,7 +146,7 @@ def main():
     experiments = ["baseline", "weighted"] if args.experiment == "both" else [args.experiment]
     selected_device = device(args.device)
     augmentation = dict(AUGMENTATION)
-    # Last 10% of epochs without mosaic, capped at 20 (100 epochs -> 20).
+    # Disable mosaic for the final 20% of epochs, capped at 20 epochs.
     augmentation["close_mosaic"] = min(AUGMENTATION["close_mosaic"], max(1, args.epochs // 5))
     for experiment in experiments:
         name = f"{experiment}_s{args.seed}"
