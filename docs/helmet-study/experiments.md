@@ -47,11 +47,17 @@ python train.py --data data/source/data.yaml --experiment both \
 I used the same settings for both runs, including 40 epochs, a batch size of 16, 960 px inputs and AdamW with a starting learning rate of 0.0001. The first run starts from the baseline and the second starts from the weighted model.
 
 ```bash
-python fine_tune_cambodia.py --data data/cambodia/adapt.yaml \
-  --weights runs/source/baseline_s42/weights/best.pt --output runs/v1
+python fine_tune_cambodia.py \
+  --data data/cambodia/adapt.yaml \
+  --weights runs/source/baseline_s42/weights/best.pt \
+  --source baseline \
+  --output runs/v1
 
-python fine_tune_cambodia.py --data data/cambodia/adapt.yaml \
-  --weights runs/source/weighted_s42/weights/best.pt --output runs/v2
+python fine_tune_cambodia.py \
+  --data data/cambodia/adapt.yaml \
+  --weights runs/source/weighted_s42/weights/best.pt \
+  --source weighted \
+  --output runs/v2
 ```
 
 The script creates a folder called `baseline_adapted_s42` in both runs. The parent folders `runs/v1` and `runs/v2` keep the outputs separate. Each run needs a fresh output folder.
